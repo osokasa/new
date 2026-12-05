@@ -1,0 +1,41 @@
+{
+  "contract_version": "0.1-demo",
+  "data_mode": "synthetic",
+  "description": "Fictional private clinic. Healthcare scenario: patient portal, exposed admin panels, imaging server, appointment-phishing lookalike.",
+  "as_of": "2026-12-05T08:00:00Z",
+  "root_domain": "selviaclinic.test",
+  "approved_aliases": ["selvia-lab.test"],
+  "input": {
+    "inventory": [
+      {"evidence_id": "inv-1", "hostname": "www.selviaclinic.test", "source": "synthetic_inventory", "observed_at": "2026-12-02T09:00:00Z"},
+      {"evidence_id": "inv-2", "hostname": "portal.selviaclinic.test", "source": "synthetic_inventory", "observed_at": "2026-12-02T09:00:00Z"},
+      {"evidence_id": "inv-3", "hostname": "mail.selviaclinic.test", "source": "synthetic_inventory", "observed_at": "2026-12-02T09:00:00Z"},
+      {"evidence_id": "inv-4", "hostname": "admin.selviaclinic.test", "source": "synthetic_inventory", "observed_at": "2026-12-02T09:00:00Z"}
+    ],
+    "certificate_observations": [
+      {"evidence_id": "ct-201", "san_dns": ["www.selviaclinic.test", "PORTAL.SELVIACLINIC.TEST", "lab-api.selviaclinic.test"], "source": "synthetic_ct", "observed_at": "2026-12-03T10:00:00Z"},
+      {"evidence_id": "ct-202", "san_dns": ["telemed.selviaclinic.test", "booking.selvia-lab.test"], "source": "synthetic_ct", "observed_at": "2026-11-15T10:00:00Z"},
+      {"evidence_id": "ct-203", "san_dns": ["selviaclinic-randevu.test"], "source": "synthetic_ct", "observed_at": "2026-12-04T20:00:00Z"},
+      {"evidence_id": "ct-204", "san_dns": ["admin.selviaclinic.test", "shared.hostingco.test"], "source": "synthetic_ct", "observed_at": "2026-12-02T10:00:00Z"}
+    ],
+    "dns_observations": [
+      {"evidence_id": "dns-1", "hostname": "pacs.selviaclinic.test", "addresses": ["192.0.2.80"], "source": "synthetic_dns", "observed_at": "2026-12-05T05:00:00Z"}
+    ],
+    "service_observations": [
+      {"evidence_id": "svc-1", "hostname": "admin.selviaclinic.test", "port": 443, "protocol": "tcp", "service_name": "https", "service_context": "management_interface", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-12-05T07:00:00Z", "confidence": "high"},
+      {"evidence_id": "svc-2", "hostname": "pacs.selviaclinic.test", "port": 104, "protocol": "tcp", "service_name": "dicom", "service_context": "medical_imaging", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-12-05T05:00:00Z", "confidence": "medium"},
+      {"evidence_id": "svc-3", "hostname": "lab-api.selviaclinic.test", "port": 443, "protocol": "tcp", "service_name": "https", "service_context": "public_web", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-12-02T08:00:00Z", "confidence": "medium"},
+      {"evidence_id": "svc-4", "hostname": "telemed.selviaclinic.test", "port": 8443, "protocol": "tcp", "service_name": "https", "service_context": "management_interface", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-11-01T08:00:00Z", "confidence": "low"},
+      {"evidence_id": "svc-5", "hostname": "portal.selviaclinic.test", "port": 443, "protocol": "tcp", "service_name": "https", "service_context": "public_web", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-12-05T06:00:00Z", "confidence": "high"},
+      {"evidence_id": "svc-6", "hostname": "mail.selviaclinic.test", "port": 25, "protocol": "tcp", "service_name": "smtp", "service_context": "mail", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-12-05T06:00:00Z", "confidence": "high"},
+      {"evidence_id": "svc-7", "hostname": "www.selviaclinic.test", "port": 443, "protocol": "tcp", "service_name": "https", "service_context": "public_web", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-11-25T08:00:00Z", "confidence": "medium"},
+      {"evidence_id": "svc-8", "hostname": "booking.selvia-lab.test", "port": 443, "protocol": "tcp", "service_name": "https", "service_context": "public_web", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-12-04T09:00:00Z", "confidence": "medium"},
+      {"evidence_id": "svc-9", "hostname": "shared.hostingco.test", "port": 443, "protocol": "tcp", "service_name": "https", "service_context": "public_web", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-12-05T06:00:00Z", "confidence": "medium"}
+    ],
+    "lookalike_observations": [
+      {"candidate_domain": "selviaclinic-randevu.test", "dns_status": "resolves", "certificate_evidence": ["ct-203"], "source": "synthetic_brand_monitor", "observed_at": "2026-12-04T20:30:00Z"},
+      {"candidate_domain": "se1viaclinic.test", "dns_status": "unknown", "source": "synthetic_brand_monitor", "observed_at": "2026-12-04T20:30:00Z"},
+      {"candidate_domain": "selvia-lab.test", "dns_status": "resolves", "source": "synthetic_brand_monitor", "observed_at": "2026-12-04T20:30:00Z"}
+    ]
+  }
+}

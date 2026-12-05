@@ -121,7 +121,7 @@ future_observed_at | unsupported_exposure_context`. PROPOSED: `finding_id`, `hos
 `needs_review_reason`, and category `unclassified_service_observation` with title `Təsnif olunmamış xidmət müşahidəsi`.
 
 ## GET /demo-targets
-`200 {"items": ["omicron.test", "lumorabank.test", "xezerpay.test"]}` — fictional domains with bundled datasets. Auth required.
+`200 {"items": ["omicron.test", "lumorabank.test", "selviaclinic.test", "xezerpay.test", "zirvon.test"]}` — fictional domains with bundled datasets. Auth required.
 
 Lookalike items may also come from a data source: `method: "observed"`, `dns_status` ∈ `unknown | resolves | no_record`,
 `certificate_evidence` (CT ids), `source` (e.g. `synthetic_brand_monitor`). We never resolve or visit them ourselves.

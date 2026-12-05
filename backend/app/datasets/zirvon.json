@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "brand": {
+    "name": "Zirvon Logistics",
+    "domain": "zirvon.test",
+    "approved_aliases": [
+      "zirvonexpress.test"
+    ]
+  },
+  "runs": [
+    {
+      "run_id": "run-01",
+      "observed_at": "2026-12-05T12:00:00+04:00",
+      "observations": {
+        "dns_a": {
+          "www.zirvon.test": ["192.0.2.20"],
+          "track.zirvon.test": ["192.0.2.21"]
+        },
+        "services": [
+          {"hostname": "www.zirvon.test", "ip": "192.0.2.20", "transport": "tcp", "port": 443, "service": "https"},
+          {"hostname": "track.zirvon.test", "ip": "192.0.2.21", "transport": "tcp", "port": 443, "service": "https"}
+        ],
+        "ct_issuances": [
+          {"id": "zv-cert-001", "dns_names": ["www.zirvon.test", "track.zirvon.test"], "issuer": "Demo Test CA"}
+        ],
+        "https_responses": [
+          {"hostname": "www.zirvon.test", "status": 200, "headers": {}}
+        ],
+        "domain_reputation": [
+          {"hostname": "zirvon-kargo.test", "report_status": "no_report"}
+        ],
+        "brand_candidates": [
+          "zirvon-kargo.test",
+          "zirvonexpress.test"
+        ]
+      }
+    },
+    {
+      "run_id": "run-02",
+      "observed_at": "2026-12-05T12:30:00+04:00",
+      "observations": {
+        "dns_a": {
+          "www.zirvon.test": ["192.0.2.20"],
+          "track.zirvon.test": ["192.0.2.21"],
+          "driver.zirvon.test": ["192.0.2.31"],
+          "ship.zirvonexpress.test": ["192.0.2.40"],
+          "zirvon-kargo.test": ["198.51.100.45"]
+        },
+        "services": [
+          {"hostname": "www.zirvon.test", "ip": "192.0.2.20", "transport": "tcp", "port": 443, "service": "https"},
+          {"hostname": "track.zirvon.test", "ip": "192.0.2.21", "transport": "tcp", "port": 443, "service": "https"},
+          {"hostname": "driver.zirvon.test", "ip": "192.0.2.31", "transport": "tcp", "port": 22, "service": "ssh"},
+          {"hostname": "ship.zirvonexpress.test", "ip": "192.0.2.40", "transport": "tcp", "port": 443, "service": "https"}
+        ],
+        "ct_issuances": [
+          {"id": "zv-cert-001", "dns_names": ["www.zirvon.test", "track.zirvon.test"], "issuer": "Demo Test CA"},
+          {"id": "zv-cert-002", "dns_names": ["driver.zirvon.test"], "issuer": "Demo Test CA"},
+          {"id": "zv-cert-003", "dns_names": ["zirvon-kargo.test", "www.zirvon-kargo.test"], "issuer": "Demo Test CA"}
+        ],
+        "https_responses": [
+          {"hostname": "www.zirvon.test", "status": 200, "headers": {"Strict-Transport-Security": "max-age=31536000"}}
+        ],
+        "domain_reputation": [
+          {"hostname": "zirvon-kargo.test", "report_status": "no_report"}
+        ],
+        "brand_candidates": [
+          "zirvon-kargo.test",
+          "zirvonexpress.test"
+        ]
+      }
+    }
+  ],
+  "expected_for_review_only": {
+    "owned_subdomains_latest_run": 4,
+    "owned_https_services_latest_run": 3,
+    "external_lookalikes_latest_run": ["zirvon-kargo.test"],
+    "new_owned_hosts_after_baseline": ["driver.zirvon.test", "ship.zirvonexpress.test"],
+    "new_ct_ids_after_baseline": ["zv-cert-002", "zv-cert-003"],
+    "lookalike_started_resolving": "zirvon-kargo.test",
+    "hsts_added_on": "www.zirvon.test",
+    "new_alerts_on_replay_of_same_run": 0
+  }
+}

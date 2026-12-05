@@ -20,7 +20,7 @@ def _scan(domain):
 
 
 def test_registry_lists_only_test_roots():
-    assert synthetic_roots(PATHS) == ("omicron.test", "lumorabank.test", "xezerpay.test")
+    assert synthetic_roots(PATHS) == ("omicron.test", "lumorabank.test", "selviaclinic.test", "xezerpay.test", "zirvon.test")
 
 
 def test_xezerpay_team_format_matches_its_review_expectations():
@@ -61,6 +61,30 @@ def test_lumorabank_covers_every_case():
     assert "lumora-pay.test" not in lookalikes
 
 
+def test_selviaclinic_healthcare_scenario():
+    result = _scan("selviaclinic.test")
+    assert len(result.assets) == 8
+    assert [(f.risk_score, f.severity) for f in result.findings if f.risk_score is not None] == [
+        (77, "high"), (65, "medium"), (35, "low"), (35, "low"), (31, "low"), (27, "low")]
+    review = {(f.hostname, f.needs_review_reason) for f in result.findings if f.needs_review}
+    assert review == {("pacs.selviaclinic.test", "unknown_service_context"),
+                      ("mail.selviaclinic.test", "unknown_service_context")}
+    observed = {lk.candidate_domain: lk for lk in result.lookalikes if lk.method == "observed"}
+    assert observed["selviaclinic-randevu.test"].certificate_evidence == ["ct-203"]
+    assert "selvia-lab.test" not in observed  # approved alias
+
+
+def test_zirvon_latest_run_matches_its_review_expectations():
+    raw = json.loads((DATASETS_DIR / "zirvon.json").read_text(encoding="utf-8"))
+    expected = raw["expected_for_review_only"]
+    result = _scan("zirvon.test")
+    assert len(result.assets) == expected["owned_subdomains_latest_run"]
+    assert len([s for s in result.services if s.service_name == "https"]) == expected["owned_https_services_latest_run"]
+    observed = sorted(lk.candidate_domain for lk in result.lookalikes if lk.method == "observed")
+    assert observed == expected["external_lookalikes_latest_run"]
+    assert next(f for f in result.findings if f.port == 22).needs_review_reason == "unknown_service_context"
+
+
 def test_unknown_test_domain_has_no_dataset():
     with pytest.raises(CollectorUnavailable):
         load_synthetic(PATHS, "nobody.test", None)
@@ -68,8 +92,8 @@ def test_unknown_test_domain_has_no_dataset():
 
 def test_demo_domains_are_scannable_without_env_changes(client, auth):
     assert client.get("/api/v1/demo-targets", headers=auth).json() == {
-        "items": ["omicron.test", "lumorabank.test", "xezerpay.test"]}
-    for domain in ("lumorabank.test", "xezerpay.test"):
+        "items": ["omicron.test", "lumorabank.test", "selviaclinic.test", "xezerpay.test", "zirvon.test"]}
+    for domain in ("lumorabank.test", "selviaclinic.test", "xezerpay.test", "zirvon.test"):
         accepted = client.post("/api/v1/scans", json={"domain": domain}, headers=auth)
         assert accepted.status_code == 202
         status = client.get(f"/api/v1/scans/{accepted.json()['scan_id']}", headers=auth).json()

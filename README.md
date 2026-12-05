@@ -53,7 +53,9 @@ Scanning a real company in front of judges is not appropriate, so the demo uses 
 |---|---|---|
 | `omicron.test` | `tests/fixtures/synthetic_scan_v0_1.json` | golden test: 77/high, 35/low |
 | `lumorabank.test` | `app/datasets/lumorabank.json` | every ownership level, high/medium/low, all 4 review reasons, excluded hosts, duplicate and foreign services, approved alias, phishing lookalike with its own certificate |
+| `selviaclinic.test` | `app/datasets/selviaclinic.json` | healthcare: exposed admin (high), stale telemedicine admin (medium), imaging and mail servers for review, appointment-phishing lookalike with certificate |
 | `xezerpay.test` | `app/datasets/xezerpay.json` | team run-based format (latest run), observed lookalike `xezerpay-destek.test` |
+| `zirvon.test` | `app/datasets/zirvon.json` | team format with two runs (ready for B11): new host, new certificates, HSTS added, lookalike starts resolving |
 
 Add a dataset by dropping a JSON file into `backend/app/datasets/` in either format (native `root_domain` + `input`,
 or team `brand` + `runs`). Its root must end in `.test`.
