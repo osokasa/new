@@ -20,7 +20,8 @@ def _scan(domain):
 
 
 def test_registry_lists_only_test_roots():
-    assert synthetic_roots(PATHS) == ("omicron.test", "lumorabank.test", "selviaclinic.test", "xezerpay.test", "zirvon.test")
+    assert synthetic_roots(PATHS) == (
+        "omicron.test", "lumorabank.test", "selviaclinic.test", "xezerpay.test", "zirvon.test")
 
 
 def test_xezerpay_team_format_matches_its_review_expectations():

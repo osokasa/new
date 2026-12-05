@@ -63,7 +63,7 @@ or team `brand` + `runs`). Its root must end in `.test`.
 ### Tests
 
 ```bash
-cd backend && pytest -q            # 138 tests; every test runs with sockets blocked
+cd backend && pytest -q            # 140 tests; every test runs with sockets blocked
 ruff check . --exclude .venv       # lint
 pip-audit -r requirements.txt -r requirements-dev.txt
 ```
