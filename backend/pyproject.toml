@@ -42,3 +42,7 @@ ignore = ["B008"]
 [tool.uv]
 # This is an application, not an installable library.
 package = false
+
+[tool.vercel]
+# Zero-config FastAPI: Vercel serves the whole app as one function and keeps the original request paths.
+entrypoint = "api.index:app"
