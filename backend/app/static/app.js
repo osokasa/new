@@ -48,9 +48,17 @@ $("login-form").onsubmit = async (event) => {
       body: JSON.stringify({ username: form.get("username"), password: form.get("password") }) });
     token = body.access_token;
     event.target.reset();
+    loadDemoTargets();
     show("login-card", false); show("scan-card", true); show("logout", true);
   } catch (error) { $("login-error").textContent = error.message; }
 };
+
+async function loadDemoTargets() {
+  try {
+    const { items } = await api("/demo-targets");
+    $("demo-targets").replaceChildren(...items.map((domain) => el("option", { value: domain })));
+  } catch (error) { /* the list is only a convenience */ }
+}
 
 $("scan-form").onsubmit = async (event) => {
   event.preventDefault();
@@ -136,8 +144,12 @@ const TABS = {
       ? el("span", { class: "vuln" }, s.known_vulns.slice(0, 5).join(", ") + (s.known_vulns.length > 5 ? ` +${s.known_vulns.length - 5}` : ""))
       : "—",
   ]],
-  lookalikes: ["Oxşar domenlər", ["Namizəd", "Uyğun domen", "Üsul", "DNS", "Status"], (l) => [
-    l.candidate_domain, l.matched_domain, l.method, l.dns_status, l.status,
+  lookalikes: ["Oxşar domenlər", ["Namizəd", "Üsul", "DNS", "Sertifikat", "Mənbə"], (l) => [
+    l.method === "observed" ? el("b", {}, l.candidate_domain) : l.candidate_domain,
+    l.method === "observed" ? el("span", { class: "pill s-high" }, "müşahidə edilib") : l.method,
+    l.dns_status === "resolves" ? el("span", { class: "vuln" }, "aktivdir") : l.dns_status,
+    l.certificate_evidence ? el("span", { class: "vuln" }, l.certificate_evidence.join(", ")) : "—",
+    l.source,
   ]],
   excluded: ["Xaric edilənlər", ["Host", "Səbəb", "Sübut"], (e) => [e.hostname, e.reason, e.evidence.join(", ")]],
   dropped: ["Atılmış xidmətlər", ["Sübut", "Host", "Səbəb"], (d) => [d.evidence_id, d.hostname, d.reason]],

@@ -1,6 +1,6 @@
 # Security Evidence — backend v0.1
 
-Generated 2026-12-05. Test run: `133 passed` (`cd backend && pytest -q`).
+Generated 2026-12-05. Test run: `138 passed` (`cd backend && pytest -q`).
 
 ## Checklist mapping
 

@@ -44,10 +44,24 @@ For persistent storage add a Postgres database (e.g. Neon from the Vercel Market
 (`synthetic` | `live` | `mock`), `SYNTHETIC_DATASET_PATH`, `ALLOWED_ROOT_DOMAINS`, `OUTBOUND_REQUESTS_ALLOWED`,
 `ACTIVE_SCAN_ENABLED`, `SCAN_EXECUTION` (`background` | `inline`), `CORS_ORIGINS`, `LOG_LEVEL`.
 
+### Demo datasets (fictional, safe to show a jury)
+
+Scanning a real company in front of judges is not appropriate, so the demo uses fictional `.test` domains
+(reserved by RFC 2606; they can never exist on the internet). They are always in scope, no env change needed:
+
+| Domain | File | Shows |
+|---|---|---|
+| `omicron.test` | `tests/fixtures/synthetic_scan_v0_1.json` | golden test: 77/high, 35/low |
+| `lumorabank.test` | `app/datasets/lumorabank.json` | every ownership level, high/medium/low, all 4 review reasons, excluded hosts, duplicate and foreign services, approved alias, phishing lookalike with its own certificate |
+| `xezerpay.test` | `app/datasets/xezerpay.json` | team run-based format (latest run), observed lookalike `xezerpay-destek.test` |
+
+Add a dataset by dropping a JSON file into `backend/app/datasets/` in either format (native `root_domain` + `input`,
+or team `brand` + `runs`). Its root must end in `.test`.
+
 ### Tests
 
 ```bash
-cd backend && pytest -q            # 133 tests; every test runs with sockets blocked
+cd backend && pytest -q            # 138 tests; every test runs with sockets blocked
 ruff check . --exclude .venv       # lint
 pip-audit -r requirements.txt -r requirements-dev.txt
 ```

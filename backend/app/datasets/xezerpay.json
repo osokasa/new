@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "brand": {
+    "name": "XəzərPay",
+    "domain": "xezerpay.test",
+    "approved_aliases": [
+      "xazarpay.test"
+    ]
+  },
+  "runs": [
+    {
+      "run_id": "run-01",
+      "observed_at": "2026-12-05T12:00:00+04:00",
+      "observations": {
+        "dns_a": {
+          "portal.xezerpay.test": [
+            "192.0.2.10"
+          ],
+          "api.xezerpay.test": [
+            "192.0.2.11"
+          ],
+          "xezerpay-destek.test": [
+            "198.51.100.20"
+          ]
+        },
+        "services": [
+          {
+            "hostname": "portal.xezerpay.test",
+            "ip": "192.0.2.10",
+            "transport": "tcp",
+            "port": 443,
+            "service": "https"
+          },
+          {
+            "hostname": "api.xezerpay.test",
+            "ip": "192.0.2.11",
+            "transport": "tcp",
+            "port": 443,
+            "service": "https"
+          }
+        ],
+        "ct_issuances": [
+          {
+            "id": "demo-cert-001",
+            "dns_names": [
+              "portal.xezerpay.test",
+              "api.xezerpay.test"
+            ],
+            "issuer": "Demo Test CA"
+          }
+        ],
+        "https_responses": [
+          {
+            "hostname": "portal.xezerpay.test",
+            "status": 200,
+            "headers": {}
+          }
+        ],
+        "domain_reputation": [
+          {
+            "hostname": "xezerpay-destek.test",
+            "report_status": "no_report"
+          }
+        ],
+        "brand_candidates": [
+          "xezerpay-destek.test",
+          "xazarpay.test"
+        ]
+      }
+    },
+    {
+      "run_id": "run-02",
+      "observed_at": "2026-12-05T12:30:00+04:00",
+      "observations": {
+        "dns_a": {
+          "portal.xezerpay.test": [
+            "192.0.2.10"
+          ],
+          "api.xezerpay.test": [
+            "192.0.2.11"
+          ],
+          "xezerpay-destek.test": [
+            "198.51.100.20"
+          ]
+        },
+        "services": [
+          {
+            "hostname": "portal.xezerpay.test",
+            "ip": "192.0.2.10",
+            "transport": "tcp",
+            "port": 443,
+            "service": "https"
+          },
+          {
+            "hostname": "api.xezerpay.test",
+            "ip": "192.0.2.11",
+            "transport": "tcp",
+            "port": 443,
+            "service": "https"
+          }
+        ],
+        "ct_issuances": [
+          {
+            "id": "demo-cert-001",
+            "dns_names": [
+              "portal.xezerpay.test",
+              "api.xezerpay.test"
+            ],
+            "issuer": "Demo Test CA"
+          },
+          {
+            "id": "demo-cert-002",
+            "dns_names": [
+              "xezerpay-destek.test"
+            ],
+            "issuer": "Demo Test CA"
+          }
+        ],
+        "https_responses": [
+          {
+            "hostname": "portal.xezerpay.test",
+            "status": 200,
+            "headers": {
+              "Strict-Transport-Security": "max-age=31536000"
+            }
+          }
+        ],
+        "domain_reputation": [
+          {
+            "hostname": "xezerpay-destek.test",
+            "report_status": "no_report"
+          }
+        ],
+        "brand_candidates": [
+          "xezerpay-destek.test",
+          "xazarpay.test"
+        ]
+      }
+    }
+  ],
+  "expected_for_review_only": {
+    "owned_subdomains_per_run": 2,
+    "owned_https_services_per_run": 2,
+    "external_lookalikes_per_run": [
+      "xezerpay-destek.test"
+    ],
+    "new_ct_ids_after_baseline": [
+      "demo-cert-002"
+    ],
+    "hsts_added_on": "portal.xezerpay.test",
+    "new_alerts_on_replay_of_same_run": 0
+  }
+}

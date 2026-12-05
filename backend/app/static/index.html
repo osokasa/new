@@ -28,8 +28,9 @@
   <section class="card hidden" id="scan-card">
     <h2>Yeni skan</h2>
     <form id="scan-form">
-      <label>Domen <input name="domain" value="omicron.test" required maxlength="300"></label>
-      <label>Brend adı (istəyə bağlı) <input name="brand_label" placeholder="omicron" maxlength="63"></label>
+      <label>Domen <input name="domain" value="lumorabank.test" list="demo-targets" required maxlength="300"></label>
+      <datalist id="demo-targets"></datalist>
+      <label>Brend adı (istəyə bağlı) <input name="brand_label" placeholder="avtomatik" maxlength="63"></label>
       <button type="submit">Skanı başlat</button>
     </form>
     <div class="error" id="scan-error"></div>

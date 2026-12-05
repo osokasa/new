@@ -12,7 +12,7 @@ class DiscoveryEvidence:
     evidence_id: str
     source: str
     observed_at: datetime | None
-    kind: Literal["inventory", "certificate"]
+    kind: Literal["inventory", "certificate", "dns"]
 
 
 @dataclass
@@ -48,6 +48,9 @@ def collect_discovery(payload: ScanInput) -> Discovery:
         evidence = DiscoveryEvidence(cert.evidence_id, cert.source, cert.observed_at, "certificate")
         for san in cert.san_dns:
             _add(discovery, san, evidence)
+    for record in payload.dns_observations:
+        _add(discovery, record.hostname,
+             DiscoveryEvidence(record.evidence_id, record.source, record.observed_at, "dns"))
     for records in discovery.hosts.values():
         records.sort(key=_chronological)
     return discovery

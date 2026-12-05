@@ -30,7 +30,10 @@
     gated by `OUTBOUND_REQUESTS_ALLOWED`. PROPOSED rules for Simral: (a) ports 80/443 → `public_web` with
     `context_basis=standard_port`; (b) undated InternetDB data → recency 60 via `freshness_basis=source_refresh_cycle`;
     (c) InternetDB `cdn` tag → dropped as `shared_infrastructure`. Open item 3 (organizers allow external sources?) still needs an answer.
-11. Dependencies: latest releases at build time (FastAPI 0.165.1, SQLAlchemy 2.1.10, Pydantic 2.14.4), pip-audit clean.
+11. **Demo datasets** (teacher's advice: do not scan a real company in front of the jury): bundled fictional `.test`
+    datasets are always in scope; team run-based format supported (latest run only — earlier runs, HTTPS headers and
+    `expected_for_review_only` belong to B11 change detection).
+12. Dependencies: latest releases at build time (FastAPI 0.165.1, SQLAlchemy 2.1.10, Pydantic 2.14.4), pip-audit clean.
 
 ## Open questions (section 12)
 1. Repo stack: none existed; confirm this layout becomes the team repo.

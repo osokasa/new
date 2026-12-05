@@ -10,19 +10,20 @@ def _ownership(records: list[DiscoveryEvidence]) -> tuple[str, list[str]]:
     certificate = [r.evidence_id for r in records if r.kind == "certificate"]
     if certificate:
         return "likely", certificate
-    return "unverified", []
+    # Only seen in DNS: it exists, but nothing ties it to the organization yet.
+    return "unverified", [r.evidence_id for r in records]
 
 
 def _unique(values: list[str]) -> list[str]:
     return list(dict.fromkeys(values))
 
 
-def build_asset(hostname: str, root: str, records: list[DiscoveryEvidence]) -> Asset:
+def build_asset(hostname: str, roots: tuple[str, ...], records: list[DiscoveryEvidence]) -> Asset:
     status, ownership_evidence = _ownership(records)
     dated = [r.observed_at for r in records if r.observed_at is not None]
     return Asset(
         hostname=hostname,
-        asset_type="root_domain" if hostname == root else "subdomain",
+        asset_type="root_domain" if hostname in roots else "subdomain",
         ownership_status=status,
         ownership_evidence=ownership_evidence,
         sources=_unique([r.source for r in records]),
@@ -32,13 +33,15 @@ def build_asset(hostname: str, root: str, records: list[DiscoveryEvidence]) -> A
     )
 
 
-def attribute(discovery: Discovery, root: str) -> tuple[list[Asset], list[ExcludedHost]]:
-    """Splits discovered hosts into in-scope assets and excluded hosts (never silently dropped)."""
+def attribute(discovery: Discovery, root: str, aliases: tuple[str, ...] = ()) -> tuple[list[Asset], list[ExcludedHost]]:
+    """Splits discovered hosts into in-scope assets and excluded hosts (never silently dropped).
+    Approved aliases are the organization's other domains, so their hosts are in scope too."""
     assets: list[Asset] = []
     excluded: list[ExcludedHost] = []
+    roots = (root, *aliases)
     for hostname, records in discovery.hosts.items():
-        if is_in_scope(hostname, root):
-            assets.append(build_asset(hostname, root, records))
+        if any(is_in_scope(hostname, r) for r in roots):
+            assets.append(build_asset(hostname, roots, records))
         else:
             excluded.append(ExcludedHost(hostname=hostname, reason="out_of_scope",
                                          evidence=_unique([r.evidence_id for r in records])))

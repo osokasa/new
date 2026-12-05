@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 from app.schemas.asset import Asset, ExcludedHost
 from app.schemas.common import DataMode, StrictModel, UtcDatetime
 from app.schemas.finding import Finding
-from app.schemas.lookalike import Lookalike
+from app.schemas.lookalike import Lookalike, LookalikeObservation
 from app.schemas.service import DroppedService, ServiceObservation
 
 JobStatus = Literal["QUEUED", "RUNNING", "COMPLETED", "PARTIAL", "FAILED"]
@@ -32,6 +32,14 @@ class CertificateObservation(StrictModel):
     observed_at: UtcDatetime | None = None
 
 
+class DnsObservation(StrictModel):
+    evidence_id: str = Field(min_length=1, max_length=128)
+    hostname: str = Field(min_length=1, max_length=300)
+    addresses: list[str] = Field(default=[], max_length=50)
+    source: str = Field(min_length=1, max_length=64)
+    observed_at: UtcDatetime | None = None
+
+
 class SourceStatus(BaseModel):
     source: str
     status: SourceState
@@ -41,9 +49,13 @@ class SourceStatus(BaseModel):
 class ScanInput(BaseModel):
     root_domain: str
     brand_label: str | None = None
+    # Other registrable domains the organization owns (e.g. a second brand domain): in scope, never lookalikes.
+    approved_aliases: list[str] = []
     inventory: list[InventoryRecord] = []
     certificate_observations: list[CertificateObservation] = []
+    dns_observations: list[DnsObservation] = []
     service_observations: list[ServiceObservation] = []
+    lookalike_observations: list[LookalikeObservation] = []
     # Statuses a collector already decided (e.g. a failed section); others are derived from records.
     source_statuses: list[SourceStatus] = []
     # Observations a collector refused before the pipeline (e.g. CDN addresses), kept for transparency.

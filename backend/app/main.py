@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.api.routes import assets, auth, findings, health, lookalikes, scans, services
+from app.api.routes import assets, auth, demo, findings, health, lookalikes, scans, services
 from app.core.auth import ensure_demo_user
 from app.core.config import Settings, get_settings
 from app.core.errors import register_error_handlers
@@ -40,7 +40,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     if settings.cors_origins:
         app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins,
                            allow_methods=["GET", "POST"], allow_headers=["Authorization", "Content-Type"])
-    for module in (health, auth, scans, assets, services, lookalikes, findings):
+    for module in (health, auth, demo, scans, assets, services, lookalikes, findings):
         app.include_router(module.router, prefix=API_PREFIX)
 
     @app.middleware("http")

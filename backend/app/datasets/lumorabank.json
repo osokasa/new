@@ -1,0 +1,43 @@
+{
+  "contract_version": "0.1-demo",
+  "data_mode": "synthetic",
+  "description": "Fictional bank for the jury demo. Covers every ownership level, severity and review reason.",
+  "as_of": "2026-12-05T08:00:00Z",
+  "root_domain": "lumorabank.test",
+  "approved_aliases": ["lumora-pay.test"],
+  "input": {
+    "inventory": [
+      {"evidence_id": "inv-1", "hostname": "www.lumorabank.test", "source": "synthetic_inventory", "observed_at": "2026-12-01T09:00:00Z"},
+      {"evidence_id": "inv-2", "hostname": "portal.lumorabank.test", "source": "synthetic_inventory", "observed_at": "2026-12-01T09:00:00Z"},
+      {"evidence_id": "inv-3", "hostname": "vpn.lumorabank.test", "source": "synthetic_inventory", "observed_at": "2026-12-01T09:00:00Z"},
+      {"evidence_id": "inv-4", "hostname": "old-admin.lumorabank.test", "source": "synthetic_inventory", "observed_at": "2026-12-01T09:00:00Z"}
+    ],
+    "certificate_observations": [
+      {"evidence_id": "ct-101", "san_dns": ["WWW.LUMORABANK.TEST", "portal.lumorabank.test", "api.lumorabank.test", "*.lumorabank.test"], "source": "synthetic_ct", "observed_at": "2026-12-04T10:00:00Z"},
+      {"evidence_id": "ct-102", "san_dns": ["dev-admin.lumorabank.test", "partner-gateway.vendorcloud.test"], "source": "synthetic_ct", "observed_at": "2026-11-28T10:00:00Z"},
+      {"evidence_id": "ct-103", "san_dns": ["pay.lumora-pay.test"], "source": "synthetic_ct", "observed_at": "2026-12-03T10:00:00Z"},
+      {"evidence_id": "ct-900", "san_dns": ["lumorabank-login.test", "www.lumorabank-login.test"], "source": "synthetic_ct", "observed_at": "2026-12-04T22:00:00Z"}
+    ],
+    "dns_observations": [
+      {"evidence_id": "dns-1", "hostname": "legacy.lumorabank.test", "addresses": ["192.0.2.50"], "source": "synthetic_dns", "observed_at": "2026-12-05T06:00:00Z"}
+    ],
+    "service_observations": [
+      {"evidence_id": "svc-1", "hostname": "vpn.lumorabank.test", "port": 443, "protocol": "tcp", "service_name": "https", "service_context": "management_interface", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-12-05T06:00:00Z", "confidence": "high"},
+      {"evidence_id": "svc-2", "hostname": "dev-admin.lumorabank.test", "port": 8443, "protocol": "tcp", "service_name": "https", "service_context": "management_interface", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-11-30T08:00:00Z", "confidence": "medium"},
+      {"evidence_id": "svc-3", "hostname": "old-admin.lumorabank.test", "port": 8443, "protocol": "tcp", "service_name": "https", "service_context": "management_interface", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-10-20T08:00:00Z", "confidence": "low"},
+      {"evidence_id": "svc-4", "hostname": "www.lumorabank.test", "port": 443, "protocol": "tcp", "service_name": "https", "service_context": "public_web", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-12-05T07:00:00Z", "confidence": "high"},
+      {"evidence_id": "svc-5", "hostname": "portal.lumorabank.test", "port": 443, "protocol": "tcp", "service_name": "https", "service_context": "public_web", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-11-20T08:00:00Z", "confidence": "medium"},
+      {"evidence_id": "svc-6", "hostname": "api.lumorabank.test", "port": 3389, "protocol": "tcp", "service_name": "ms-wbt-server", "service_context": "remote_desktop", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-12-05T05:00:00Z", "confidence": "medium"},
+      {"evidence_id": "svc-7", "hostname": "legacy.lumorabank.test", "port": 80, "protocol": "tcp", "service_name": "http", "service_context": "public_web", "exposure_context": "external_observation", "source": "synthetic_service_export", "confidence": "low"},
+      {"evidence_id": "svc-8", "hostname": "portal.lumorabank.test", "port": 8080, "protocol": "tcp", "service_name": "http", "service_context": "public_web", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-12-06T09:00:00Z", "confidence": "medium"},
+      {"evidence_id": "svc-9", "hostname": "pay.lumora-pay.test", "port": 443, "protocol": "tcp", "service_name": "https", "service_context": "public_web", "exposure_context": "internal_scan", "source": "synthetic_service_export", "observed_at": "2026-12-05T04:00:00Z", "confidence": "medium"},
+      {"evidence_id": "svc-10", "hostname": "www.lumorabank.test", "port": 443, "protocol": "tcp", "service_name": "https", "service_context": "public_web", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-12-01T07:00:00Z", "confidence": "medium"},
+      {"evidence_id": "svc-11", "hostname": "partner-gateway.vendorcloud.test", "port": 443, "protocol": "tcp", "service_name": "https", "service_context": "public_web", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-12-05T07:00:00Z", "confidence": "medium"}
+    ],
+    "lookalike_observations": [
+      {"candidate_domain": "lumorabank-login.test", "dns_status": "resolves", "certificate_evidence": ["ct-900"], "source": "synthetic_brand_monitor", "observed_at": "2026-12-04T22:30:00Z"},
+      {"candidate_domain": "lumora-bank.test", "dns_status": "no_record", "source": "synthetic_brand_monitor", "observed_at": "2026-12-04T22:30:00Z"},
+      {"candidate_domain": "lumora-pay.test", "dns_status": "resolves", "source": "synthetic_brand_monitor", "observed_at": "2026-12-04T22:30:00Z"}
+    ]
+  }
+}

@@ -14,7 +14,7 @@ from app.services.scan_reader import MOCK_PATH, MOCK_SCAN_ID
 
 def build_mock() -> dict:
     raw = json.loads(DEFAULT_DATASET.read_text(encoding="utf-8"))
-    collected = load_synthetic(DEFAULT_DATASET, raw["root_domain"], None)
+    collected = load_synthetic((DEFAULT_DATASET,), raw["root_domain"], None)
     result = run_pipeline(collected.payload, as_of=collected.as_of, policy=Policy(**raw["policy"]))
     severities = [f.severity for f in result.findings]
     scan = ScanStatusResponse(

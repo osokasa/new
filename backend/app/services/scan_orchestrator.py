@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.collectors.base import CollectedInput, CollectorUnavailable
 from app.collectors.live import build_client, collect_live
-from app.collectors.synthetic import load_synthetic
+from app.collectors.synthetic import dataset_paths, load_synthetic, synthetic_roots
 from app.core.config import Settings
 from app.core.errors import AppError
 from app.db.models import Scan, Target, User
@@ -23,7 +23,9 @@ GENERIC_FAILURE = "Scan failed; see server logs with the scan id"
 
 
 def policy_from(settings: Settings) -> Policy:
-    return Policy(allowed_root_domains=settings.allowed_root_domains,
+    # Bundled .test datasets are always scannable: fictional data, so demos never need a real company.
+    roots = [*settings.allowed_root_domains, *synthetic_roots(dataset_paths(settings.synthetic_dataset_path))]
+    return Policy(allowed_root_domains=list(dict.fromkeys(roots)),
                   outbound_requests_allowed=settings.outbound_requests_allowed,
                   active_scan_enabled=settings.active_scan_enabled)
 
@@ -35,7 +37,7 @@ def data_mode_for(domain: str, settings: Settings) -> str:
 
 def _collect(scan: Scan, settings: Settings) -> CollectedInput:
     if scan.data_mode == "synthetic":
-        return load_synthetic(settings.synthetic_dataset_path, scan.domain, scan.brand_label)
+        return load_synthetic(dataset_paths(settings.synthetic_dataset_path), scan.domain, scan.brand_label)
     with build_client() as client:
         return collect_live(scan.domain, scan.brand_label, scan.created_at, policy_from(settings), client)
 
