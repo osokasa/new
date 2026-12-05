@@ -1,0 +1,48 @@
+{
+  "contract_version": "0.1-draft",
+  "data_mode": "synthetic",
+  "as_of": "2026-12-05T08:00:00Z",
+  "root_domain": "omicron.test",
+  "policy": {
+    "allowed_root_domains": ["omicron.test"],
+    "outbound_requests_allowed": false,
+    "active_scan_enabled": false
+  },
+  "input": {
+    "inventory": [
+      {"evidence_id": "inv-1", "hostname": "portal.omicron.test", "source": "synthetic_inventory", "observed_at": "2026-12-05T07:00:00Z"},
+      {"evidence_id": "inv-2", "hostname": "ops.omicron.test", "source": "synthetic_inventory", "observed_at": "2026-12-05T07:00:00Z"}
+    ],
+    "certificate_observations": [
+      {"evidence_id": "ct-1", "san_dns": ["PORTAL.OMICRON.TEST", "ops.omicron.test", "other.test"], "source": "synthetic_ct", "observed_at": "2026-12-05T07:15:00Z"}
+    ],
+    "service_observations": [
+      {"evidence_id": "svc-1", "hostname": "ops.omicron.test", "port": 8443, "protocol": "tcp", "service_name": "https", "service_context": "management_interface", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-12-05T07:30:00Z", "confidence": "medium"},
+      {"evidence_id": "svc-2", "hostname": "portal.omicron.test", "port": 443, "protocol": "tcp", "service_name": "https", "service_context": "public_web", "exposure_context": "external_observation", "source": "synthetic_service_export", "observed_at": "2026-12-05T07:35:00Z", "confidence": "medium"}
+    ]
+  },
+  "expected": {
+    "job_status": "COMPLETED",
+    "unique_subdomains": ["ops.omicron.test", "portal.omicron.test"],
+    "excluded_assets": ["other.test", "omircon.test"],
+    "asset_example": {
+      "hostname": "portal.omicron.test",
+      "asset_type": "subdomain",
+      "ownership_status": "confirmed",
+      "ownership_evidence": ["inv-1"],
+      "sources": ["synthetic_inventory", "synthetic_ct"],
+      "evidence": ["inv-1", "ct-1"],
+      "first_seen": "2026-12-05T07:00:00Z",
+      "last_seen": "2026-12-05T07:15:00Z"
+    },
+    "service_evidence_ids": ["svc-1", "svc-2"],
+    "lookalikes_must_include": [
+      {"candidate_domain": "omircon.test", "matched_domain": "omicron.test", "method": "adjacent_transposition", "similarity_score": null, "dns_status": "unknown", "mx_present": null, "certificate_evidence": null, "status": "candidate", "source": "offline_generator", "observed_at": "2026-12-05T08:00:00Z"}
+    ],
+    "prioritized_service_findings": [
+      {"title": "İdarəetmə interfeysi müşahidəsi", "category": "management_exposure", "severity": "high", "risk_score": 77, "risk_factors": {"impact": 80, "exposure": 70, "recency": 80}, "confidence_score": 60, "evidence": ["inv-2", "svc-1"], "observed_at": "2026-12-05T07:30:00Z", "recommended_action": "Şəbəkə sahibi xarici girişin biznes ehtiyacını və giriş siyasətini yoxlasın."},
+      {"title": "İctimai veb xidmət müşahidəsi", "category": "public_web_observation", "severity": "low", "risk_score": 35, "risk_factors": {"impact": 20, "exposure": 30, "recency": 80}, "confidence_score": 60, "evidence": ["inv-1", "svc-2"], "observed_at": "2026-12-05T07:35:00Z", "recommended_action": "Veb xidmətini inventarda saxla və sahibini qeyd et."}
+    ],
+    "outbound_request_count": 0
+  }
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omicron EASM — demo panel</title>
+<link rel="stylesheet" href="/ui/app.css">
+</head>
+<body>
+<header>
+  <h1>Omicron EASM</h1>
+  <span class="badge synthetic">sintetik məlumat · oflayn</span>
+  <span class="spacer"></span>
+  <button id="logout" class="ghost hidden">Çıxış</button>
+</header>
+
+<main>
+  <section class="card" id="login-card">
+    <h2>Giriş</h2>
+    <form id="login-form">
+      <label>İstifadəçi adı <input name="username" autocomplete="username" required maxlength="64"></label>
+      <label>Parol <input name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+      <button type="submit">Daxil ol</button>
+    </form>
+    <div class="error" id="login-error"></div>
+  </section>
+
+  <section class="card hidden" id="scan-card">
+    <h2>Yeni skan</h2>
+    <form id="scan-form">
+      <label>Domen <input name="domain" value="omicron.test" required maxlength="300"></label>
+      <label>Brend adı (istəyə bağlı) <input name="brand_label" placeholder="omicron" maxlength="63"></label>
+      <button type="submit">Skanı başlat</button>
+    </form>
+    <div class="error" id="scan-error"></div>
+  </section>
+
+  <section class="card hidden" id="result-card">
+    <h2>Nəticə</h2>
+    <div class="row" id="scan-meta"></div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="card hidden" id="tables-card">
+    <div class="tabs" id="tabs"></div>
+    <div id="table"></div>
+  </section>
+</main>
+
+<script src="/ui/app.js"></script>
+</body>
+</html>

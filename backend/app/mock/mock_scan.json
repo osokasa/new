@@ -1,0 +1,529 @@
+{
+  "scan": {
+    "scan_id": "scan-mock-0001",
+    "target": "omicron.test",
+    "status": "COMPLETED",
+    "data_mode": "synthetic",
+    "as_of": "2026-12-05T08:00:00Z",
+    "created_at": "2026-12-05T08:00:00Z",
+    "started_at": "2026-12-05T08:00:00Z",
+    "finished_at": "2026-12-05T08:00:00Z",
+    "error": null,
+    "sources": [
+      {
+        "source": "synthetic_inventory",
+        "status": "success",
+        "message": null
+      },
+      {
+        "source": "synthetic_ct",
+        "status": "success",
+        "message": null
+      },
+      {
+        "source": "synthetic_service_export",
+        "status": "success",
+        "message": null
+      },
+      {
+        "source": "offline_generator",
+        "status": "success",
+        "message": null
+      }
+    ],
+    "summary": {
+      "assets": 2,
+      "services": 2,
+      "lookalikes": 30,
+      "findings": 2,
+      "high": 1,
+      "medium": 0,
+      "low": 1,
+      "needs_review": 0
+    },
+    "excluded_hosts": [
+      {
+        "hostname": "other.test",
+        "reason": "out_of_scope",
+        "evidence": [
+          "ct-1"
+        ]
+      }
+    ],
+    "dropped_services": []
+  },
+  "assets": [
+    {
+      "hostname": "ops.omicron.test",
+      "asset_type": "subdomain",
+      "ownership_status": "confirmed",
+      "ownership_evidence": [
+        "inv-2"
+      ],
+      "sources": [
+        "synthetic_inventory",
+        "synthetic_ct"
+      ],
+      "evidence": [
+        "inv-2",
+        "ct-1"
+      ],
+      "first_seen": "2026-12-05T07:00:00Z",
+      "last_seen": "2026-12-05T07:15:00Z"
+    },
+    {
+      "hostname": "portal.omicron.test",
+      "asset_type": "subdomain",
+      "ownership_status": "confirmed",
+      "ownership_evidence": [
+        "inv-1"
+      ],
+      "sources": [
+        "synthetic_inventory",
+        "synthetic_ct"
+      ],
+      "evidence": [
+        "inv-1",
+        "ct-1"
+      ],
+      "first_seen": "2026-12-05T07:00:00Z",
+      "last_seen": "2026-12-05T07:15:00Z"
+    }
+  ],
+  "services": [
+    {
+      "evidence_id": "svc-1",
+      "hostname": "ops.omicron.test",
+      "port": 8443,
+      "protocol": "tcp",
+      "service_name": "https",
+      "service_context": "management_interface",
+      "exposure_context": "external_observation",
+      "source": "synthetic_service_export",
+      "observed_at": "2026-12-05T07:30:00Z",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "svc-2",
+      "hostname": "portal.omicron.test",
+      "port": 443,
+      "protocol": "tcp",
+      "service_name": "https",
+      "service_context": "public_web",
+      "exposure_context": "external_observation",
+      "source": "synthetic_service_export",
+      "observed_at": "2026-12-05T07:35:00Z",
+      "confidence": "medium"
+    }
+  ],
+  "lookalikes": [
+    {
+      "candidate_domain": "moicron.test",
+      "matched_domain": "omicron.test",
+      "method": "adjacent_transposition",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "oimcron.test",
+      "matched_domain": "omicron.test",
+      "method": "adjacent_transposition",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omciron.test",
+      "matched_domain": "omicron.test",
+      "method": "adjacent_transposition",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omircon.test",
+      "matched_domain": "omicron.test",
+      "method": "adjacent_transposition",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omicorn.test",
+      "matched_domain": "omicron.test",
+      "method": "adjacent_transposition",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omicrno.test",
+      "matched_domain": "omicron.test",
+      "method": "adjacent_transposition",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "micron.test",
+      "matched_domain": "omicron.test",
+      "method": "omission",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "oicron.test",
+      "matched_domain": "omicron.test",
+      "method": "omission",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omcron.test",
+      "matched_domain": "omicron.test",
+      "method": "omission",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omiron.test",
+      "matched_domain": "omicron.test",
+      "method": "omission",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omicon.test",
+      "matched_domain": "omicron.test",
+      "method": "omission",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omicrn.test",
+      "matched_domain": "omicron.test",
+      "method": "omission",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omicro.test",
+      "matched_domain": "omicron.test",
+      "method": "omission",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "oomicron.test",
+      "matched_domain": "omicron.test",
+      "method": "insertion",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "ommicron.test",
+      "matched_domain": "omicron.test",
+      "method": "insertion",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omiicron.test",
+      "matched_domain": "omicron.test",
+      "method": "insertion",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omiccron.test",
+      "matched_domain": "omicron.test",
+      "method": "insertion",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omicrron.test",
+      "matched_domain": "omicron.test",
+      "method": "insertion",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omicroon.test",
+      "matched_domain": "omicron.test",
+      "method": "insertion",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omicronn.test",
+      "matched_domain": "omicron.test",
+      "method": "insertion",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "0micron.test",
+      "matched_domain": "omicron.test",
+      "method": "substitution",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "om1cron.test",
+      "matched_domain": "omicron.test",
+      "method": "substitution",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omicr0n.test",
+      "matched_domain": "omicron.test",
+      "method": "substitution",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "o-micron.test",
+      "matched_domain": "omicron.test",
+      "method": "hyphenation",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "om-icron.test",
+      "matched_domain": "omicron.test",
+      "method": "hyphenation",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omi-cron.test",
+      "matched_domain": "omicron.test",
+      "method": "hyphenation",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omic-ron.test",
+      "matched_domain": "omicron.test",
+      "method": "hyphenation",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omicr-on.test",
+      "matched_domain": "omicron.test",
+      "method": "hyphenation",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "omicro-n.test",
+      "matched_domain": "omicron.test",
+      "method": "hyphenation",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "candidate_domain": "ornicron.test",
+      "matched_domain": "omicron.test",
+      "method": "homoglyph",
+      "similarity_score": null,
+      "dns_status": "unknown",
+      "mx_present": null,
+      "certificate_evidence": null,
+      "status": "candidate",
+      "source": "offline_generator",
+      "observed_at": "2026-12-05T08:00:00Z"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "fnd-svc-1",
+      "hostname": "ops.omicron.test",
+      "port": 8443,
+      "title": "İdarəetmə interfeysi müşahidəsi",
+      "category": "management_exposure",
+      "severity": "high",
+      "risk_score": 77,
+      "risk_factors": {
+        "impact": 80,
+        "exposure": 70,
+        "recency": 80
+      },
+      "confidence_score": 60,
+      "evidence": [
+        "inv-2",
+        "svc-1"
+      ],
+      "observed_at": "2026-12-05T07:30:00Z",
+      "recommended_action": "Şəbəkə sahibi xarici girişin biznes ehtiyacını və giriş siyasətini yoxlasın.",
+      "needs_review": false,
+      "needs_review_reason": null
+    },
+    {
+      "finding_id": "fnd-svc-2",
+      "hostname": "portal.omicron.test",
+      "port": 443,
+      "title": "İctimai veb xidmət müşahidəsi",
+      "category": "public_web_observation",
+      "severity": "low",
+      "risk_score": 35,
+      "risk_factors": {
+        "impact": 20,
+        "exposure": 30,
+        "recency": 80
+      },
+      "confidence_score": 60,
+      "evidence": [
+        "inv-1",
+        "svc-2"
+      ],
+      "observed_at": "2026-12-05T07:35:00Z",
+      "recommended_action": "Veb xidmətini inventarda saxla və sahibini qeyd et.",
+      "needs_review": false,
+      "needs_review_reason": null
+    }
+  ]
+}
