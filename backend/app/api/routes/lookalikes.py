@@ -11,4 +11,4 @@ router = APIRouter(prefix="/scans", tags=["lookalikes"])
 @router.get("/{scan_id}/lookalikes", response_model=ItemList[Lookalike])
 def list_lookalikes(scan_id: ScanId, reader: ScanReader = Depends(get_reader)) -> ItemList[Lookalike]:
     items = reader.lookalikes(scan_id)
-    return ItemList[Lookalike](items=items, count=len(items))
+    return ItemList[Lookalike](items=items, count=len(items), data_mode=reader.data_mode(scan_id))

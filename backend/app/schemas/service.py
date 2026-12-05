@@ -4,6 +4,8 @@ from pydantic import BaseModel, Field
 
 from app.schemas.common import Confidence, StrictModel, UtcDatetime
 
+ContextBasis = Literal["evidence", "port_signal", "standard_port", "unknown"]
+
 
 class ServiceObservation(StrictModel):
     """Same shape as input record and API item; context values stay free text so
@@ -19,9 +21,15 @@ class ServiceObservation(StrictModel):
     source: str = Field(min_length=1, max_length=64)
     observed_at: UtcDatetime | None = None
     confidence: Confidence | None = None
+    # v0.2 hooks, filled by live collectors only.
+    ip: str | None = Field(default=None, max_length=45)
+    known_vulns: list[str] = Field(default=[], max_length=200)
+    context_basis: ContextBasis | None = None
+    freshness_basis: Literal["source_refresh_cycle"] | None = None
 
 
 class DroppedService(BaseModel):
     evidence_id: str
     hostname: str
-    reason: Literal["invalid_hostname", "host_not_an_in_scope_asset", "duplicate_superseded"]
+    reason: Literal["invalid_hostname", "host_not_an_in_scope_asset", "duplicate_superseded",
+                    "shared_infrastructure"]

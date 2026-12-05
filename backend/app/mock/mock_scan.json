@@ -101,7 +101,11 @@
       "exposure_context": "external_observation",
       "source": "synthetic_service_export",
       "observed_at": "2026-12-05T07:30:00Z",
-      "confidence": "medium"
+      "confidence": "medium",
+      "ip": null,
+      "known_vulns": [],
+      "context_basis": null,
+      "freshness_basis": null
     },
     {
       "evidence_id": "svc-2",
@@ -113,7 +117,11 @@
       "exposure_context": "external_observation",
       "source": "synthetic_service_export",
       "observed_at": "2026-12-05T07:35:00Z",
-      "confidence": "medium"
+      "confidence": "medium",
+      "ip": null,
+      "known_vulns": [],
+      "context_basis": null,
+      "freshness_basis": null
     }
   ],
   "lookalikes": [

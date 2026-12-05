@@ -25,6 +25,7 @@ MOCK_SCAN_ID = "scan-mock-0001"
 
 
 class ScanReader(Protocol):
+    def data_mode(self, scan_id: str) -> str: ...
     def status(self, scan_id: str) -> ScanStatusResponse: ...
     def assets(self, scan_id: str) -> list[Asset]: ...
     def services(self, scan_id: str) -> list[ServiceObservation]: ...
@@ -39,6 +40,9 @@ class StoredScanReader:
 
     def _owned(self, scan_id: str) -> str:
         return get_owned_scan(self.session, self.user, scan_id).id
+
+    def data_mode(self, scan_id):
+        return get_owned_scan(self.session, self.user, scan_id).data_mode
 
     def status(self, scan_id):
         return repository.scan_status(self.session, get_owned_scan(self.session, self.user, scan_id))
@@ -63,6 +67,10 @@ class MockScanReader:
     def _check(self, scan_id: str) -> None:
         if scan_id != MOCK_SCAN_ID:
             raise AppError(404, "not_found", "Scan not found")
+
+    def data_mode(self, scan_id):
+        self._check(scan_id)
+        return "synthetic"
 
     def status(self, scan_id):
         self._check(scan_id)

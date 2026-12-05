@@ -4,7 +4,10 @@ FireWall 26 / A2, team Omicron. Given an approved root domain, the backend finds
 ownership, exposed service observations, offline lookalike (typosquatting) candidates and findings ranked by an
 explainable risk score.
 
-> **v0.1 runs fully offline on a synthetic dataset.** No DNS, HTTP, port scans or third-party APIs are called.
+> **Two data modes.** `synthetic` (default) runs fully offline on the golden dataset. `live` reads **passive public
+> sources only** — crt.sh certificate logs, DNS-over-HTTPS and Shodan InternetDB — and is off unless
+> `OUTBOUND_REQUESTS_ALLOWED=true`. The tool never connects to the target's hosts, never port-scans and never
+> resolves lookalike domains. Reserved `.test` domains always use the synthetic dataset.
 
 ## Backend
 
@@ -27,6 +30,8 @@ real UI. API docs: `http://localhost:8000/docs`. Demo flow: login → `POST /api
 
 1. Vercel → **Add New → Project** → import this GitHub repo → **Root Directory: `backend`** (framework: Other).
 2. Environment variables: `JWT_SECRET` (≥32 random chars), `DEMO_USERNAME`, `DEMO_PASSWORD`.
+   For real data add `DATA_SOURCE=live`, `OUTBOUND_REQUESTS_ALLOWED=true` and the approved roots, e.g.
+   `ALLOWED_ROOT_DOMAINS=["omicron.test","example.az"]` (only domains you are authorized to assess).
 3. Deploy, then open the deployment URL (it redirects to the demo panel). Vercel serves it over HTTPS.
 
 On Vercel (`VERCEL` env is set automatically) the app stores data in `/tmp/omicron.db` and runs scans inline.
@@ -36,13 +41,13 @@ For persistent storage add a Postgres database (e.g. Neon from the Vercel Market
 
 ### Environment variables (names only — values live in `.env`, never in git)
 `JWT_SECRET` (≥32 chars), `JWT_EXPIRE_MINUTES`, `DEMO_USERNAME`, `DEMO_PASSWORD`, `DATABASE_URL`, `DATA_SOURCE`
-(`synthetic` | `mock`), `SYNTHETIC_DATASET_PATH`, `ALLOWED_ROOT_DOMAINS`, `OUTBOUND_REQUESTS_ALLOWED`,
+(`synthetic` | `live` | `mock`), `SYNTHETIC_DATASET_PATH`, `ALLOWED_ROOT_DOMAINS`, `OUTBOUND_REQUESTS_ALLOWED`,
 `ACTIVE_SCAN_ENABLED`, `SCAN_EXECUTION` (`background` | `inline`), `CORS_ORIGINS`, `LOG_LEVEL`.
 
 ### Tests
 
 ```bash
-cd backend && pytest -q            # 124 tests; every test runs with sockets blocked
+cd backend && pytest -q            # 133 tests; every test runs with sockets blocked
 ruff check . --exclude .venv       # lint
 pip-audit -r requirements.txt -r requirements-dev.txt
 ```
@@ -59,7 +64,9 @@ Claude (Anthropic) generated the initial backend code, tests and docs from the t
 was reviewed and is explained in `docs/FUNCTION_CATALOG.md`.
 
 ### Limitations
-- Synthetic data only; real collectors (crt.sh, Subfinder, Shodan, Censys) are not implemented and stay disabled by policy.
+- Live mode: assets come from CT logs only, so ownership is `likely` (no inventory to confirm); up to 40 hosts per scan get
+  DNS + InternetDB lookups; InternetDB has no per-port timestamps (refresh-cycle recency 60, PROPOSED); ports other than
+  80/443 have unknown context and go to review; CDN addresses are dropped as shared infrastructure.
 - In synthetic mode `as_of` comes from the dataset so the demo is reproducible.
 - No login rate limiting, no migrations, single demo user. See `docs/security-evidence.md`.
 

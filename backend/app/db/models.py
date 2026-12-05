@@ -117,6 +117,10 @@ class ServiceRow(Base):
     source: Mapped[str] = mapped_column(String(64))
     observed_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
     confidence: Mapped[str | None] = mapped_column(String(8))
+    ip: Mapped[str | None] = mapped_column(String(45))
+    known_vulns: Mapped[list] = mapped_column(JSON, default=list)
+    context_basis: Mapped[str | None] = mapped_column(String(16))
+    freshness_basis: Mapped[str | None] = mapped_column(String(32))
 
 
 class LookalikeRow(Base):

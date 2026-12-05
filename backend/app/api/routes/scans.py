@@ -22,14 +22,14 @@ def start_scan(body: ScanCreate, request: Request, background: BackgroundTasks,
     settings = request.app.state.settings
     if settings.data_source == "mock":
         resolve_target(body.domain, policy_from(settings))  # same 400/403 behaviour as real mode
-        return ScanAccepted(scan_id=MOCK_SCAN_ID, status="QUEUED")
+        return ScanAccepted(scan_id=MOCK_SCAN_ID, status="QUEUED", data_mode="synthetic")
     scan = create_scan(session, user, body, settings)
     if settings.scan_execution == "inline":
         # Serverless: finish before responding; the response still reports the QUEUED acceptance.
         run_scan(request.app.state.session_factory, scan.id, settings)
     else:
         background.add_task(run_scan, request.app.state.session_factory, scan.id, settings)
-    return ScanAccepted(scan_id=scan.id, status="QUEUED")
+    return ScanAccepted(scan_id=scan.id, status="QUEUED", data_mode=scan.data_mode)
 
 
 @router.get("/{scan_id}", response_model=ScanStatusResponse)

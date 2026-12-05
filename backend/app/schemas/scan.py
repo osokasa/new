@@ -46,6 +46,8 @@ class ScanInput(BaseModel):
     service_observations: list[ServiceObservation] = []
     # Statuses a collector already decided (e.g. a failed section); others are derived from records.
     source_statuses: list[SourceStatus] = []
+    # Observations a collector refused before the pipeline (e.g. CDN addresses), kept for transparency.
+    dropped_services: list[DroppedService] = []
 
 
 class ScanResult(BaseModel):
@@ -70,7 +72,7 @@ class ScanCreate(StrictModel):
 class ScanAccepted(BaseModel):
     scan_id: str
     status: JobStatus
-    data_mode: DataMode = "synthetic"
+    data_mode: DataMode
 
 
 class ScanSummary(BaseModel):
@@ -88,7 +90,7 @@ class ScanStatusResponse(BaseModel):
     scan_id: str
     target: str
     status: JobStatus
-    data_mode: DataMode = "synthetic"
+    data_mode: DataMode
     as_of: UtcDatetime | None
     created_at: UtcDatetime
     started_at: UtcDatetime | None

@@ -1,5 +1,5 @@
 {
   "functions": {
-    "api/index.py": { "includeFiles": "{app/**,tests/fixtures/**}" }
+    "api/index.py": { "includeFiles": "{app/**,tests/fixtures/**}", "maxDuration": 60 }
   }
 }

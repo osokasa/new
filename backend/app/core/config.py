@@ -21,7 +21,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
 
     database_url: str = "sqlite:////tmp/omicron.db" if ON_VERCEL else "sqlite:///./omicron.db"
-    data_source: Literal["synthetic", "mock"] = "synthetic"
+    # live: passive real sources (needs OUTBOUND_REQUESTS_ALLOWED=true); reserved .test domains stay synthetic.
+    data_source: Literal["synthetic", "live", "mock"] = "synthetic"
     scan_execution: Literal["background", "inline"] = "inline" if ON_VERCEL else "background"
     synthetic_dataset_path: Path = DEFAULT_DATASET
 

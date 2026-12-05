@@ -1,6 +1,7 @@
 # Omicron EASM API Contract — version 0.1
 
-Base URL: `/api/v1`. All data is **synthetic** in v0.1 and every list/scan response carries `"data_mode": "synthetic"`.
+Base URL: `/api/v1`. Every scan/list response carries `"data_mode"`: `"synthetic"` (golden dataset) or `"live"`
+(passive public sources; `.test` domains are always synthetic).
 Timestamps are UTC ISO-8601 with `Z`. Enum values are English; finding titles and actions are Azerbaijani.
 Fields marked **PROPOSED** are additions beyond the fixture; Rufat/Simral should confirm them.
 
@@ -71,7 +72,8 @@ The scan runs in the background; poll `GET /scans/{scan_id}`. Errors: 400, 401, 
 - source `status`: `success | failed | not_configured | disabled_by_policy`.
 - `error`: safe text only, e.g. `"Synthetic dataset is unavailable"`.
 - PROPOSED: `created_at`, `started_at`, `finished_at`, `error`, `message`, `excluded_hosts`, `dropped_services`.
-- `excluded_hosts.reason`: `out_of_scope | invalid_hostname`. `dropped_services.reason`: `invalid_hostname | host_not_an_in_scope_asset | duplicate_superseded`.
+- `excluded_hosts.reason`: `out_of_scope | invalid_hostname`. `dropped_services.reason`: `invalid_hostname | host_not_an_in_scope_asset | duplicate_superseded | shared_infrastructure`.
+- Live source names: `crtsh`, `shodan_internetdb` (+ `offline_generator`); `message` explains counts or why a source failed.
 
 ## List envelope (assets, services, lookalikes, findings)
 `{"items": [...], "count": n, "data_mode": "synthetic"}`. Errors for all: 401, 404, 422.
@@ -91,6 +93,9 @@ The scan runs in the background; poll `GET /scans/{scan_id}`. Errors: 400, 401, 
  "service_context": "management_interface", "exposure_context": "external_observation",
  "source": "synthetic_service_export", "observed_at": "2026-12-05T07:30:00Z", "confidence": "medium"}
 ```
+
+Live mode adds (PROPOSED, nullable): `ip`, `known_vulns` (CVE ids reported by InternetDB for that IP, display only —
+not scored), `context_basis` (`standard_port | unknown | evidence | port_signal`), `freshness_basis` (`source_refresh_cycle`).
 
 ### GET /scans/{scan_id}/lookalikes
 ```json

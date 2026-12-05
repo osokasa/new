@@ -11,4 +11,4 @@ router = APIRouter(prefix="/scans", tags=["assets"])
 @router.get("/{scan_id}/assets", response_model=ItemList[Asset])
 def list_assets(scan_id: ScanId, reader: ScanReader = Depends(get_reader)) -> ItemList[Asset]:
     items = reader.assets(scan_id)
-    return ItemList[Asset](items=items, count=len(items))
+    return ItemList[Asset](items=items, count=len(items), data_mode=reader.data_mode(scan_id))

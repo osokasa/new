@@ -12,4 +12,4 @@ router = APIRouter(prefix="/scans", tags=["findings"])
 def list_findings(scan_id: ScanId, severity: Severity | None = None,
                   reader: ScanReader = Depends(get_reader)) -> ItemList[Finding]:
     items = reader.findings(scan_id, severity)
-    return ItemList[Finding](items=items, count=len(items))
+    return ItemList[Finding](items=items, count=len(items), data_mode=reader.data_mode(scan_id))

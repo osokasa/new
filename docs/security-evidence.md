@@ -1,6 +1,6 @@
 # Security Evidence — backend v0.1
 
-Generated 2026-12-05. Test run: `124 passed` (`cd backend && pytest -q`).
+Generated 2026-12-05. Test run: `133 passed` (`cd backend && pytest -q`).
 
 ## Checklist mapping
 
@@ -13,6 +13,7 @@ Generated 2026-12-05. Test run: `124 passed` (`cd backend && pytest -q`).
 | 5 | No sensitive data in logs | Redaction filter on all `omicron` loggers; access log is an allowlist; scan id sanitized against log injection; exceptions logged by type only. | `test_logging_redaction` (live login/token cycle) |
 | 6 | Encrypted transport | App binds to 127.0.0.1; TLS terminated by a reverse proxy (below). | deployment config below |
 | 7 | No known critical dependency vulns | Direct deps pinned in `requirements*.txt`. | pip-audit output below |
+| 8a | Outbound policy (live mode) | Live collectors run only with `OUTBOUND_REQUESTS_ALLOWED=true`; fixed hosts (crt.sh, dns.google, internetdb.shodan.io); domain validated and scope-checked first; non-public DNS answers never looked up (no SSRF to internal ranges); timeouts; no redirects followed; no traffic to the target's hosts. | `test_live_collectors.py` (MockTransport, socket guard still on) |
 | 8 | Threat model support | Offline by default, scope guard, no outbound calls; socket guard in every test. | autouse `network_guard` (0 attempts), golden test asserts no clock read |
 
 ## pip-audit (pip-audit 2.10.1, run 2026-12-05)

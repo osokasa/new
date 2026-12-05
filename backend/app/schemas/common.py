@@ -5,7 +5,7 @@ from pydantic import AfterValidator, AwareDatetime, BaseModel, ConfigDict
 
 T = TypeVar("T")
 
-DataMode = Literal["synthetic"]
+DataMode = Literal["synthetic", "live"]
 Confidence = Literal["low", "medium", "high"]
 Severity = Literal["low", "medium", "high"]
 
@@ -25,4 +25,4 @@ class StrictModel(BaseModel):
 class ItemList(BaseModel, Generic[T]):
     items: list[T]
     count: int
-    data_mode: DataMode = "synthetic"
+    data_mode: DataMode

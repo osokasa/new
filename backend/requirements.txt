@@ -7,3 +7,4 @@ SQLAlchemy==2.1.10
 uvicorn==0.55.0
 psycopg==3.3.9
 psycopg-binary==3.3.9
+httpx==0.29.0

@@ -7,7 +7,8 @@ from datetime import UTC, datetime
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.collectors.base import CollectorUnavailable
+from app.collectors.base import CollectedInput, CollectorUnavailable
+from app.collectors.live import build_client, collect_live
 from app.collectors.synthetic import load_synthetic
 from app.core.config import Settings
 from app.core.errors import AppError
@@ -27,6 +28,18 @@ def policy_from(settings: Settings) -> Policy:
                   active_scan_enabled=settings.active_scan_enabled)
 
 
+def data_mode_for(domain: str, settings: Settings) -> str:
+    # .test is reserved (RFC 2606) and can never exist on the internet, so it always uses the dataset.
+    return "live" if settings.data_source == "live" and not domain.endswith(".test") else "synthetic"
+
+
+def _collect(scan: Scan, settings: Settings) -> CollectedInput:
+    if scan.data_mode == "synthetic":
+        return load_synthetic(settings.synthetic_dataset_path, scan.domain, scan.brand_label)
+    with build_client() as client:
+        return collect_live(scan.domain, scan.brand_label, scan.created_at, policy_from(settings), client)
+
+
 def _target(session: Session, owner: User, root: str) -> Target:
     target = session.scalar(select(Target).where(Target.owner_user_id == owner.id, Target.root_domain == root))
     if target is None:
@@ -41,7 +54,7 @@ def create_scan(session: Session, owner: User, request: ScanCreate, settings: Se
     domain, root = resolve_target(request.domain, policy_from(settings))
     scan = Scan(
         id=f"scan-{uuid.uuid4().hex[:16]}", target_id=_target(session, owner, root).id, owner_user_id=owner.id,
-        domain=domain, brand_label=request.brand_label, status="QUEUED", data_mode="synthetic",
+        domain=domain, brand_label=request.brand_label, status="QUEUED", data_mode=data_mode_for(domain, settings),
         created_at=datetime.now(UTC),
     )
     session.add(scan)
@@ -67,7 +80,7 @@ def run_scan(session_factory: sessionmaker[Session], scan_id: str, settings: Set
         scan.started_at = datetime.now(UTC)
         session.commit()
         try:
-            collected = load_synthetic(settings.synthetic_dataset_path, scan.domain, scan.brand_label)
+            collected = _collect(scan, settings)
             result = run_pipeline(collected.payload, as_of=collected.as_of, policy=policy_from(settings))
             save_result(session, scan.id, collected.payload, result)
             scan.as_of = result.as_of

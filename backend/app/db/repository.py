@@ -137,7 +137,7 @@ def scan_status(session: Session, scan: Scan) -> ScanStatusResponse:
     sources = session.scalars(select(ScanSource).where(ScanSource.scan_id == scan.id).order_by(ScanSource.id))
     exclusions = list(session.scalars(select(Exclusion).where(Exclusion.scan_id == scan.id).order_by(Exclusion.id)))
     return ScanStatusResponse(
-        scan_id=scan.id, target=scan.domain, status=scan.status, as_of=scan.as_of,
+        scan_id=scan.id, target=scan.domain, status=scan.status, data_mode=scan.data_mode, as_of=scan.as_of,
         created_at=scan.created_at, started_at=scan.started_at, finished_at=scan.finished_at,
         error=scan.safe_error,
         sources=[SourceStatus(source=s.source, status=s.status, message=s.safe_message) for s in sources],

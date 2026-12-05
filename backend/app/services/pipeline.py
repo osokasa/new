@@ -49,6 +49,7 @@ def run_pipeline(payload: ScanInput, *, as_of: datetime, policy: Policy) -> Scan
     status = "PARTIAL" if any(s.status == "failed" for s in sources) else "COMPLETED"
     return ScanResult(
         job_status=status, root_domain=target, as_of=as_of, sources=sources,
-        assets=assets, excluded_hosts=excluded, services=services, dropped_services=dropped,
+        assets=assets, excluded_hosts=excluded, services=services,
+        dropped_services=[*payload.dropped_services, *dropped],
         lookalikes=lookalikes, findings=findings,
     )

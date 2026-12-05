@@ -26,7 +26,11 @@
 8. **`PARTIAL`** = at least one source `failed`. `not_configured`/`disabled_by_policy` do not make a scan partial.
 9. **Vercel demo**: when `VERCEL` is set, DB defaults to `/tmp/omicron.db` and scans run inline (no work after the
    response on serverless). Optional `DATABASE_URL` for Postgres. Background mode stays the default elsewhere.
-10. Dependencies: latest releases at build time (FastAPI 0.165.1, SQLAlchemy 2.1.10, Pydantic 2.14.4), pip-audit clean.
+10. **Live passive mode** (requested by the team, beyond v0.1 scope): crt.sh + DNS-over-HTTPS + Shodan InternetDB,
+    gated by `OUTBOUND_REQUESTS_ALLOWED`. PROPOSED rules for Simral: (a) ports 80/443 → `public_web` with
+    `context_basis=standard_port`; (b) undated InternetDB data → recency 60 via `freshness_basis=source_refresh_cycle`;
+    (c) InternetDB `cdn` tag → dropped as `shared_infrastructure`. Open item 3 (organizers allow external sources?) still needs an answer.
+11. Dependencies: latest releases at build time (FastAPI 0.165.1, SQLAlchemy 2.1.10, Pydantic 2.14.4), pip-audit clean.
 
 ## Open questions (section 12)
 1. Repo stack: none existed; confirm this layout becomes the team repo.

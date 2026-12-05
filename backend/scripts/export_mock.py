@@ -18,7 +18,8 @@ def build_mock() -> dict:
     result = run_pipeline(collected.payload, as_of=collected.as_of, policy=Policy(**raw["policy"]))
     severities = [f.severity for f in result.findings]
     scan = ScanStatusResponse(
-        scan_id=MOCK_SCAN_ID, target=result.root_domain, status=result.job_status, as_of=result.as_of,
+        scan_id=MOCK_SCAN_ID, target=result.root_domain, status=result.job_status, data_mode="synthetic",
+        as_of=result.as_of,
         created_at=result.as_of, started_at=result.as_of, finished_at=result.as_of, error=None,
         sources=result.sources,
         summary=ScanSummary(assets=len(result.assets), services=len(result.services),

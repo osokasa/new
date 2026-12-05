@@ -45,6 +45,10 @@ UNCLASSIFIED_TEXT = FindingText(
 
 CONFIDENCE_SCORES = {"low": 30, "medium": 60, "high": 90}
 
+# PROPOSED v0.2 (Simral): an undated observation from a source with a known refresh cycle
+# (InternetDB is refreshed about weekly) gets a conservative recency instead of being unscored.
+REFRESH_CYCLE_RECENCY = 60
+
 
 def risk_score(impact: int, exposure: int, recency: int) -> int:
     # Integer arithmetic: .5 always rounds up (Python's round() would round half to even).
@@ -96,9 +100,12 @@ def assess(service: ServiceObservation, as_of: datetime) -> Assessment:
         return _unscored(text, "unsupported_exposure_context")
     if rule is None:
         return _unscored(text, "unknown_service_context")
-    if service.observed_at is None:
+    if service.observed_at is None and service.freshness_basis == "source_refresh_cycle":
+        recency = REFRESH_CYCLE_RECENCY
+    elif service.observed_at is None:
         return _unscored(text, "missing_observed_at")
-    recency = recency_value(as_of, service.observed_at)
+    else:
+        recency = recency_value(as_of, service.observed_at)
     if recency is None:
         return _unscored(text, "future_observed_at")
     score = risk_score(rule.impact, rule.exposure, recency)

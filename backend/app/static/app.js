@@ -89,16 +89,21 @@ async function loadLists(scanId, status) {
 
 const STATUS_CLASS = { COMPLETED: "s-ok", PARTIAL: "s-run", FAILED: "s-bad", QUEUED: "s-run", RUNNING: "s-run" };
 
+const MODE_LABEL = { synthetic: "sintetik məlumat · oflayn", live: "real məlumat · passiv mənbələr" };
+
 function renderStatus(s) {
   show("result-card", true);
+  $("mode-badge").textContent = MODE_LABEL[s.data_mode] || s.data_mode;
+  $("mode-badge").className = "badge " + s.data_mode;
   const meta = $("scan-meta");
   const parts = [
     el("span", {}, "Hədəf: ", el("b", {}, s.target)),
     el("span", { class: "pill " + (STATUS_CLASS[s.status] || "s-run") }, s.status),
     el("span", { class: "muted" }, "as_of: " + (s.as_of || "—")),
     el("span", { class: "muted" }, "ID: ", el("code", {}, s.scan_id)),
-    ...s.sources.map((src) => el("span", { class: "muted" }, `${src.source}: `,
-      el("span", { class: "pill " + (src.status === "success" ? "s-ok" : "s-bad") }, src.status))),
+    ...s.sources.map((src) => el("span", { class: "muted", title: src.message || "" }, `${src.source}: `,
+      el("span", { class: "pill " + (src.status === "success" ? "s-ok" : "s-bad") }, src.status),
+      src.message ? ` (${src.message})` : "")),
   ];
   if (s.error) parts.push(el("span", { class: "error" }, s.error));
   meta.replaceChildren(...parts);
@@ -123,9 +128,13 @@ const TABS = {
     a.hostname, a.ownership_status, a.ownership_evidence.join(", "), a.sources.join(", "),
     `${a.first_seen || "—"} → ${a.last_seen || "—"}`,
   ]],
-  services: ["Xidmətlər", ["Sübut", "Host:port", "Protokol", "Kontekst", "Müşahidə", "Etibar"], (s) => [
-    s.evidence_id, `${s.hostname}:${s.port}`, `${s.protocol}/${s.service_name || "?"}`,
-    `${s.service_context || "—"} · ${s.exposure_context || "—"}`, s.observed_at || "—", s.confidence || "—",
+  services: ["Xidmətlər", ["Host:port", "IP", "Kontekst", "Mənbə / müşahidə", "Məlum CVE-lər"], (s) => [
+    `${s.hostname}:${s.port}/${s.protocol}`, s.ip || "—",
+    `${s.service_context || "naməlum"}${s.context_basis ? " (" + s.context_basis + ")" : ""}`,
+    `${s.source} · ${s.observed_at || (s.freshness_basis ? "həftəlik yenilənən mənbə" : "—")}`,
+    s.known_vulns && s.known_vulns.length
+      ? el("span", { class: "vuln" }, s.known_vulns.slice(0, 5).join(", ") + (s.known_vulns.length > 5 ? ` +${s.known_vulns.length - 5}` : ""))
+      : "—",
   ]],
   lookalikes: ["Oxşar domenlər", ["Namizəd", "Uyğun domen", "Üsul", "DNS", "Status"], (l) => [
     l.candidate_domain, l.matched_domain, l.method, l.dns_status, l.status,
